@@ -47,4 +47,8 @@ jobs:
             정리한 코드로 배송비 기능 테스트 4개가 통과했습니다. Files changed를 확인한 뒤 직접 병합해 주세요.
       - name: PR 결과
         if: ${{ steps.cpr.outputs.pull-request-number }}
-        run: echo "PR #${{ steps.cpr.outputs.pull-request-number }} (${{ steps.cpr.outputs.pull-request-operation }})"
+        # YAML에서 ' #' 뒤는 주석으로 읽히므로 값은 환경 변수로 넘긴다.
+        env:
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          PR_OPERATION: ${{ steps.cpr.outputs.pull-request-operation }}
+        run: echo "PR 번호 ${PR_NUMBER} (${PR_OPERATION})"
